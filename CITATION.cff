@@ -7,6 +7,8 @@ authors:
     given-names: "Rodrigue"
     orcid: "https://orcid.org/0009-0007-1319-7083"
 repository-code: "https://github.com/rodrigueroland/bilateral-cauchy-schur-contraction"
+url: "https://doi.org/10.5281/zenodo.25330589"
+doi: "10.5281/zenodo.25330589"
 license: "MIT"
 version: "1.0.0"
 date-released: "2026-12-17"

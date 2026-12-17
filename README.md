@@ -1,5 +1,6 @@
 # Exact $q$-adic Cauchy–Schur Smith Normal Forms, Bilateral Finite Witnesses, and Node-Separated Elliptic Circuits for Boolean Tensor Contraction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25330589.svg)](https://doi.org/10.5281/zenodo.25330589)
 [![Verify Lean 4 & Python](https://github.com/rodrigueroland/bilateral-cauchy-schur-contraction/actions/workflows/verify.yml/badge.svg)](https://github.com/rodrigueroland/bilateral-cauchy-schur-contraction/actions/workflows/verify.yml)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--1319--7083-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-1319-7083)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
