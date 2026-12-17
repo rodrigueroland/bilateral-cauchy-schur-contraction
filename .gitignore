@@ -1,0 +1,20 @@
+# Lean 4 / Lake
+lean_cs/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

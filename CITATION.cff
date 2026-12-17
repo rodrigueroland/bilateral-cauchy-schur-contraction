@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Exact q-adic Cauchy-Schur Smith Normal Forms, Bilateral Finite Witnesses, and Node-Separated Elliptic Circuits for Boolean Tensor Contraction"
+message: "If you use this manuscript, Lean 4 formalization, or verification script, please cite this work as below."
+type: software
+authors:
+  - family-names: "ROLAND"
+    given-names: "Rodrigue"
+    orcid: "https://orcid.org/0009-0007-1319-7083"
+repository-code: "https://github.com/rodrigueroland/bilateral-cauchy-schur-contraction"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-17"
+keywords:
+  - "Boolean tensor network contraction"
+  - "Cauchy-Schur Smith normal form"
+  - "q-adic valuation"
+  - "Kummer integrality"
+  - "Semaev summation polynomials"
+  - "number-theoretic transform"
+  - "discrete logarithm"
+  - "elliptic curves"
+  - "Lean 4"
+  - "formal verification"
+abstract: >-
+  Explicit integral q-adic Cauchy-Schur LDU factorization for a single
+  non-canceling coset-pair block for every prime q >= 2 and every shift
+  0 <= i < a (handling all remainders 0 <= r < q^i via ultrametric
+  cancellation and q-adic Kummer integrality), universal-b pure Lean 4
+  proof of the bilateral mode-weight bound (c_0 >= 14), exact rational
+  one-step sufficient bit-bound witnesses across the degree regimes of
+  Roland (2026) down to w = 425 (450 for 1D Birch/Weyl), six-instance
+  experimental benchmark of NodeSepBalancedNTTS3BTN (4.18x-7.41x smaller
+  Delta_max, 14.9%-24.6% lower asymptotic model score E), model-matched
+  same-family deterministic DLP leading-envelope evaluations (6,197.08
+  elliptic, 6,190.07 multiplicative), and 40 kernel-checked pure Lean
+  4.36.0 declarations (36 universal + 4 regression checks; zero sorry,
+  zero custom axioms, zero Mathlib).

@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact q-adic Cauchy-Schur Smith Normal Forms, Bilateral Finite Witnesses, and Node-Separated Elliptic Circuits for Boolean Tensor Contraction},
+  pdfauthor={Rodrigue Roland}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\leanid}[1]{\texttt{\footnotesize #1}}
+\newcommand{\KCS}{K_{\mathrm{CS}}}
+\newcommand{\Cslot}{C_{\mathrm{slot}}}
+
+\input{bilateral_cauchy_schur_numbers}
+
+\title{\textbf{Exact $q$-adic Cauchy--Schur Smith Normal Forms, Bilateral Finite Witnesses, and Node-Separated Elliptic Circuits for Boolean Tensor Contraction}}
+\author{Rodrigue Roland\thanks{ORCID: \href{https://orcid.org/0009-0007-1319-7083}{0009-0007-1319-7083}. Companion to \cite{Rol26} (DOI~\href{https://doi.org/10.5281/zenodo.24614957}{10.5281/zenodo.24614957}) and \cite{Rol26b} (DOI~\href{https://doi.org/10.5281/zenodo.25324718}{10.5281/zenodo.25324718}). All verification scripts, exact witnesses, and pure Lean~4.36.0 files accompany this paper.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bulgaru's bilateral Cauchy--Schur Smith normal form over an unramified extension of $\ZZ_2$~\cite{Bul26,Bul26v2,Bul26v3} halves the Dedekind saddle constant of Boolean tensor contraction from $C_0 = 2\sqrt{2}\pi/\ln 2$~\cite{Ope26,Rol26} to $\KCS = \pi\sqrt{2}/\ln 2$, compares invariant-factor costs across prime bases in a balanced full-digit model (Proposition~3.2 of~\cite{Bul26v2,Bul26v3}), and introduces fused number-theoretic-transform (NTT) circuits for Semaev $S_3$/$\mu_6$ elliptic relations. Building on these works and our companion studies~\cite{Rol26,Rol26b}, we present four targeted extensions, conditional evaluations, and experimental audits, accompanied by exact rational / $50$-digit interval Python scripts and $40$ kernel-checked pure Lean~4.36.0 arithmetic declarations ($36$ universal declarations on $\mathbb{N}$ and $4$ regression checks; zero Mathlib, zero \texttt{sorry}, zero custom axioms).
+
+First, we give an explicit integral LDU proof of the exact Smith normal form of a single non-canceling coset-pair Cauchy block $W_{x,y} = C/(x-y)$ for \emph{every prime} $q \ge 2$ and every shift $0 \le i < a$ over a DVR extension $\OO'/\ZZ_q$ of ramification index $e \ge 1$ ($C \neq 0$, $v_q(C) \ge i$), handling all remainders $0 \le r < q^i$ together via exact ultrametric cancellation and $q$-adic Kummer integrality of $\binom{b_x}{b_m}$. This shows $U, V \in \mathrm{GL}_{L/q}(\OO')$, fixes $v_q(d_m) - c_0 = 2b_m + 2v_q(b_m!)$ (asymptotic slope $\sigma_q^{\mathrm{pair}} = 2q/(q-1)$ in $b_m$, equal to~$4$ at $q=2$) with explicit ramification scale invariance for fixed data, establishes the coset-pair algebraic cancellation $q(q-1)\Cslot(q)/\sigma_q^{\mathrm{pair}} = q+1$, and proves $J_{\mathrm{CS}}^{\mathrm{pair}}(q,r)/J_{\mathrm{CS}}^{\mathrm{pair}}(2,r) > 10/3$ for the separately defined algebraic objective $J_{\mathrm{CS}}^{\mathrm{pair}}$ at all $q \ge 3$ and $r \ge 3$. Second, attributing the physical-block range to Bulgaru's Lemma~4.2~\cite{Bul26,Bul26v3}, we give a Lean-checked proof of the bilateral mode-weight bound for all $b \ge 0$ ($c_0 \ge 14$) and evaluate the resulting one-step bit-bound model in exact rational arithmetic across the degree regimes of~\cite{Rol26,Rol26b}, obtaining sufficient witnesses $w = \CSDegThreeW$ ($\Delta_L \le 3$), $w = \CSSqrtLogW$ ($1$D Birch/Weyl), $w = \CSTwoThirdsW$ (single contraction), and $w = \CSNineTenthsW$ ($\Delta_L \le M^{9/10}$). Third, we test a node-separated, aspect-balanced Semaev $S_3$ circuit variant (\texttt{NodeSepBalancedNTTS3BTN}) on six finite benchmark instances ($m \in \{4,5\}$, $b \in \{256,\dots,8192\}$), observing lower combinatorial $\Delta_{\max}$ ($4.18\times$--$7.41\times$, $13\,440 \to \CSNSFourTwoDeg$ at $(4,256)$) and lower rounded asymptotic model scores~$E$ ($-14.9\%$ to $-\CSNSFourTwoERed\%$). Fourth, we evaluate the model-matched deterministic DLP leading-envelope proxy under $\KCS$ ($\log_2\log_2 b = \CSDLPCecLogLog$ at $C_{\mathrm{EC}}=25\,000$, a same-family double-logarithm ratio of $\CSDLPRatioPaperOne\times$ below~\cite{Rol26}), together with greedy-$r=11$ and $256$-bit score-ratio diagnostics.
+\end{abstract}
+
+\section{Introduction and strict separation of metrics}
+\label{sec:intro}
+
+Recent advances in subexponential Boolean tensor network (BTN) contraction following the October~25, 2026 Appendix~D framework~\cite{Ope26} have progressed along four lines:
+\begin{enumerate}
+  \item \emph{Exact $2$-adic taper optimization and one-step witnesses:} Szeider~\cite{Sze26} showed that the raw published specification of~\cite{Ope26} falls back to exhaustive search below $2^{131\,071}$. In~\cite{Rol26}, we eliminated the jet-shift term $+8M(a+1)$, derived the optimal unilateral taper $\Lambda_{\mathrm{opt}}(u) \sim 6/u$ with saddle constant $C_0 = 2\sqrt{2}\pi/\ln 2 \approx 12.8195$, and lowered exact one-step bit-bound witnesses by exponent ratios of $72\times$--$144.6\times$ (to $w = 1\,595$ for $\Delta_L \le 3$ and $w = 7\,973$ for $\Delta_L \le M^{9/10}$).
+  \item \emph{Linear-wire reductions for polynomial exponential sums:} In~\cite{Rol26b}, we avoided the $\Theta(n\log n)$ multiplication-wire blowup via short phase representatives and bivariate signed-carry interpolation, obtaining deterministic $2^{O_k(n/\sqrt{\log n})}$ evaluation of degree-$k$ Weyl/Birch sums with exact unilateral one-step witnesses $w = 1\,606$ ($1$D Birch) and $w = 2\,392$ (single-contraction polynomial ring), alongside structural barriers for rank-$r$ Arithmetic Tensor Geometry~\cite{Ope26b}.
+  \item \emph{Deterministic discrete logarithms and parameter audits:} Liu--Zhang--Ren~\cite{LZR26} gave a conditional $2^{O(b/\sqrt{\log\log b})}$ deterministic DLP reduction; Saroha~\cite{Sar26} proved that the raw specification is slower than exhaustive search below $2^{2^{2^{524\,279}}}$, repaired the $\varepsilon$-schedule, and extended the reduction via Weil/Tate pairings to all elliptic curves; our companion audit~\cite{Rol26} halved Stage~II via diagonal-collision coverage ($4m \to 2m$ tables, degree $8m+2 \to 4m$) and formalized strict integer work accounting $(A+Ct)^2 < 2^b$.
+  \item \emph{Bilateral Cauchy--Schur Smith forms and fused NTT elliptic circuits:} Bulgaru~\cite{Bul26,Bul26v2,Bul26v3} introduced a two-sided integral LDU factorization over the unramified cubic extension $\OO = \ZZ_2[z]/(z^3+z+1)$, doubling the binary mode-valuation slope from $2b$ to $4b - 2s_2(b)$ and halving the saddle constant to $\KCS = \pi\sqrt{2}/\ln 2 \approx 6.4097$; compared invariant-factor costs across prime bases in a balanced full-digit model (Proposition~3.2 of~\cite{Bul26v2,Bul26v3}); certified multi-level grouped $3$-SAT contraction for $\log_2 n \ge 28\,000$ in v1~\cite{Bul26} (refined to the conditional threshold $27\,048$, with finite-verifier residual interval $[27\,040, 27\,048)$, in v3~\cite{Bul26v3}); and built compact fused NTT circuits for Semaev $S_3$/$\mu_6$ elliptic relations ($77\,246$ wires at $256$~bits in v1, extended to broader curve families in v3).
+\end{enumerate}
+
+\paragraph{Strict separation of metrics (M1--M4).}
+Throughout this paper we maintain a strict distinction between four incomparable quantities:
+\begin{description}
+  \item[(M1) Exact one-step bit-bound witness:] distinguishing the leaf-visit count $N_{\mathrm{leaf}}(M)$ from its proposed bit upper bound $B_{\mathrm{leaf}}(M)$, the final integer test establishes that a rational upper estimate of the proposed bit count is strictly below the stated size ($M = 2^w$, or $\beta$ on the regular-residual row). The inference $\log_2 N_{\mathrm{leaf}}(M) \le B_{\mathrm{leaf}}(M) < M$ (i.e.\ $N_{\mathrm{leaf}}(2^w) < 2^{2^w}$) about leaf visits is conditional on the counting model in \Cref{sec:onestep}.
+  \item[(M2) Multi-level score:] asymptotic model score $E = C(\delta,\nu_0)\,s/\sqrt{\log_2 s}$ under the pinned Appendix~D and Vandebroek packet-contraction recursion~\cite{Ope26,Bul26}; schedule inequalities are evaluated with interval arithmetic at $50$ decimal digits of working precision on upward-rounded input parameters, and reported $E$ values are rounded numerical scores (neither finite running-time bounds nor uniform asymptotic proofs).
+  \item[(M3) Complete work budget:] strict integer binary-operation constraint $A + Ct \le \lfloor\sqrt{2^b - 1}\rfloor$ (equivalently $(A+Ct)^2 < 2^b$), including Stage~I preparation, stopped-tensor evaluations, digit reconstructions, and linear algebra~\cite{Rol26}.
+  \item[(M4) Proof scope:] \emph{unconditional} algebraic/combinatorial theorems (\Cref{sec:qadic}, \Cref{lem:mode-bound}, and the wire/degree identities of \Cref{sec:nodesep}) vs.\ \emph{conditional} model evaluations (\Cref{sec:onestep,sec:nodesep,sec:dlp}).
+\end{description}
+
+\section{Exact \texorpdfstring{$q$}{q}-adic Cauchy--Schur Smith normal form and coset-pair objective}
+\label{sec:qadic}
+
+Bulgaru~\cite{Bul26} proved strict binary dominance for the unilateral prime-grid taper (Theorem~3.1) and established the exact two-sided integral LDU and Smith normal form of the binary shifted Cauchy block (Theorem~4.1). Bulgaru's Proposition~3.2, already present in v2~\cite{Bul26v2} and retained in v3~\cite{Bul26v3}, compares invariant-factor costs across prime bases in a balanced full-digit model that permits merged targets, while Theorem~4.1 treats the integral factorization of the binary block. Here we give an explicit integral LDU treatment of a single non-canceling coset-pair block for every prime $q \ge 2$ and every shift $0 \le i < a$, handling all remainders $0 \le r < q^i$ together with explicit ramification scaling. Our numerical factor in \Cref{thm:binary-dom} concerns the separately defined algebraic objective $J_{\mathrm{CS}}^{\mathrm{pair}}$; we do not claim a stronger bound for Bulgaru's objective.
+
+\begin{theorem}[Exact $q$-adic integral Cauchy--Schur LDU and Smith normal form]
+\label{thm:qadic-snf}
+Let $q \ge 2$ be a prime, let $\OO'/\ZZ_q$ be a discrete valuation ring extension of ramification index $e \ge 1$ with uniformizer $\pi$ (normalized by $v_\pi(q) = e$ and $v_q(z) := v_\pi(z)/e$ on $\OO'$), and let $L = q^a$ with $a \ge 1$. Fix a shift $i \in \{0,\dots,a-1\}$, a scalar $C \in \OO' \setminus \{0\}$ with $v_q(C) \ge i$, two residue classes $c_1, c_2 \in \{0,\dots,q-1\}$, and $T = t + q^{a+1}\zeta \in \OO'$ where $t \in \ZZ$ satisfies $v_q(t) = i$, $\zeta \in (\OO')^\times$ is a unit, and $c_1 - c_2 + t/q^i \not\equiv 0 \pmod{q}$. Order the $M_{\mathrm{c}} = L/q = q^{a-1}$ rows and columns lexicographically by $m = b_m q^i + r_m$ ($0 \le b_m < q^{a-i-1}$, $0 \le r_m < q^i$):
+\[
+  u_m = r_m + c_1 q^i + b_m q^{i+1}, \qquad v_m = (r_m + c_2 q^i + b_m q^{i+1}) - T.
+\]
+Then the Cauchy matrix $W_{x,y} = C/(u_x - v_y) \in M_{M_{\mathrm{c}}}(\OO')$ ($0 \le x,y < M_{\mathrm{c}}$) is integral over $\OO'$ and admits an exact LDU factorization $W = U D V$ over $\OO'$ with the following properties:
+\begin{enumerate}
+  \item \emph{Integral unitriangular factors:} $U, V \in \mathrm{GL}_{M_{\mathrm{c}}}(\OO')$ are lower and upper unitriangular matrices with $v_q(U_{x,m}) \ge 0$ for all $x > m$ and $v_q(V_{m,y}) \ge 0$ for all $y > m$.
+  \item \emph{Exact Smith normal form spectrum:} $D = \mathrm{diag}(d_0,\dots,d_{M_{\mathrm{c}}-1})$ has non-decreasing $q$-adic valuations ($b_m = \lfloor m/q^i\rfloor$, each block occurring with multiplicity $q^i$) given identically by
+  \begin{equation}
+    v_q(d_m) = c_0 + 2b_m + 2v_q(b_m!) = c_0 + \frac{2q}{q-1}\,b_m - \frac{2}{q-1}\,s_q(b_m),
+    \label{eq:qadic-snf}
+  \end{equation}
+  where $c_0 := v_q(C) - i \ge 0$ and $s_q(b_m)$ is the base-$q$ digit sum of $b_m$. Because $U, V \in \mathrm{GL}_{M_{\mathrm{c}}}(\OO')$ and $v_q(d_0) \le \cdots \le v_q(d_{M_{\mathrm{c}}-1})$, $D$ is the exact Smith normal form of $W$ over $\OO'$. For the same fixed data $(q,a,i,C,c_1,c_2,T)$ and any positive integer $P \in \ZZ_{>0}$, the normalized invariant-factor ratios $v_\pi(d_m)/v_\pi(q^P) = v_q(d_m)/P$ are invariant under ramification~$e$ (\leanid{ramification\_\allowbreak ratio\_\allowbreak invariant}). Subtracting the constant shift $c_0$ (equivalently, holding $C, q, i$ fixed while $a \to \infty$), the asymptotic slope of $v_q(d_m) - c_0$ in $b_m$ is $\sigma_q^{\mathrm{pair}} = \frac{2q}{q-1}$ (\leanid{qadic\_\allowbreak pair\_\allowbreak snf\_\allowbreak cleared}, \leanid{qadic\_\allowbreak pair\_\allowbreak snf\_\allowbreak upper\_\allowbreak slope}), which equals~$4$ at $q = 2$ (\leanid{qadic\_\allowbreak binary\_\allowbreak slope\_\allowbreak eq\_\allowbreak four}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $u_x - v_y = (r_x - r_y) + q^i(c_1 - c_2 + t/q^i) + q^{i+1}(b_x - b_y) + q^{a+1}\zeta$. Since $0 \le r_x, r_y < q^i$ and $c_1 - c_2 + t/q^i \not\equiv 0 \pmod{q}$, the ultrametric triangle inequality gives exact pairwise valuations:
+\begin{equation}
+\begin{aligned}
+  v_q(u_x - v_y) &=
+  \begin{cases}
+    i & \text{if } r_x = r_y,\\
+    v_q(r_x - r_y) < i & \text{if } r_x \neq r_y,
+  \end{cases} \\
+  v_q(u_x - u_k) = v_q(v_k - v_x) &=
+  \begin{cases}
+    i + 1 + v_q(b_x - b_k) & \text{if } r_x = r_k,\\
+    v_q(r_x - r_k) < i & \text{if } r_x \neq r_k
+  \end{cases}
+\end{aligned}
+  \label{eq:ultrametric}
+\end{equation}
+for $x \neq k$. In particular $v_q(u_x - v_y) \le i \le v_q(C)$, so $W \in M_{M_{\mathrm{c}}}(\OO')$.
+
+By the classical Cauchy--Schur LDU identity, $W = U D V$ over $\mathrm{Frac}(\OO')$ with $U_{m,m} = V_{m,m} = 1$,
+\begin{align*}
+  d_m &= \frac{C}{u_m - v_m} \prod_{k=0}^{m-1} \frac{(u_m - u_k)(v_k - v_m)}{(u_m - v_k)(u_k - v_m)}, \\
+  U_{x,m} &= \frac{u_m - v_m}{u_x - v_m} \prod_{k=0}^{m-1} \frac{(u_x - u_k)(u_m - v_k)}{(u_x - v_k)(u_m - u_k)} \quad (x > m),
+\end{align*}
+and symmetrically for $V_{m,y}$ ($y > m$).
+
+\emph{Pivot valuations.} In $v_q(d_m)$, every index $k < m$ with $r_k \neq r_m$ contributes $v_q(r_m - r_k) + v_q(r_m - r_k) - v_q(r_m - r_k) - v_q(r_m - r_k) = 0$ by~\eqref{eq:ultrametric}. The indices $k < m$ with $r_k = r_m$ are precisely $b_k \in \{0,\dots,b_m - 1\}$, each contributing $2(i + 1 + v_q(b_m - b_k)) - 2i = 2 + 2v_q(b_m - b_k)$. Together with $v_q(C) - v_q(u_m - v_m) = v_q(C) - i = c_0$, summing over $b_k$ yields $v_q(d_m) = c_0 + 2b_m + 2v_q(b_m!)$. Applying Legendre's identity $(q-1)v_q(b_m!) + s_q(b_m) = b_m$ (verified for prime~$q$ in \leanid{legendre\_\allowbreak base\_\allowbreak q\_\allowbreak cleared}) gives~\eqref{eq:qadic-snf}.
+
+\emph{Integrality of $U$ and $V$.} Fix $x > m$ and write $v_q(U_{x,m}) = (v_q(u_m - v_m) - v_q(u_x - v_m)) + \sum_{k=0}^{m-1}(\alpha_k + \beta_k)$, where $\alpha_k := v_q(u_x - u_k) - v_q(u_x - v_k)$ and $\beta_k := v_q(u_m - v_k) - v_q(u_m - u_k)$. By~\eqref{eq:ultrametric}, $\alpha_k = 0$ if $r_k \neq r_x$ and $\alpha_k = 1 + v_q(b_x - b_k)$ if $r_k = r_x$; likewise $\beta_k = 0$ if $r_k \neq r_m$ and $\beta_k = -(1 + v_q(b_m - b_k))$ if $r_k = r_m$, so $\sum_{k<m} \beta_k = -b_m - v_q(b_m!)$.
+\begin{itemize}
+  \item \emph{Case 1 ($r_x = r_m$):} Then $b_x > b_m$, $v_q(u_m - v_m) - v_q(u_x - v_m) = i - i = 0$, and the $k < m$ with $r_k = r_x$ have $b_k \in \{0,\dots,b_m-1\}$. Hence
+  \[
+    v_q(U_{x,m}) = \sum_{j=0}^{b_m-1}\bigl(v_q(b_x - j) - v_q(b_m - j)\bigr) = v_q(b_x!) - v_q(b_m!) - v_q((b_x - b_m)!) = v_q\!\binom{b_x}{b_m} \ge 0,
+  \]
+  by $q$-adic Kummer integrality (\leanid{sq\_\allowbreak add\_\allowbreak le}, \leanid{kummer\_\allowbreak vq\_\allowbreak binom\_\allowbreak nonneg}).
+  \item \emph{Case 2 ($r_x \neq r_m$):} Then $v_q(u_m - v_m) - v_q(u_x - v_m) = i - v_q(r_x - r_m) \ge 1$. If $r_x > r_m$, then $x > m \implies b_x \ge b_m$ and the $k < m$ with $r_k = r_x$ have $b_k \in \{0,\dots,b_m-1\}$, giving $v_q(U_{x,m}) = (i - v_q(r_x - r_m)) + v_q\binom{b_x}{b_m} \ge 1 > 0$. If $r_x < r_m$, then $x > m \implies b_x > b_m$ and the $k < m$ with $r_k = r_x$ have $b_k \in \{0,\dots,b_m\}$, giving $v_q(U_{x,m}) = (i - v_q(r_x - r_m)) + 1 + v_q(b_x - b_m) + v_q\binom{b_x}{b_m} \ge 2 > 0$.
+\end{itemize}
+Thus $v_q(U_{x,m}) \ge 0$ for all $x > m$, and the identical calculation gives $v_q(V_{m,y}) \ge 0$ for all $y > m$. Since $U, V$ are unitriangular over $\OO'$, $\det U = \det V = 1$, so $U, V \in \mathrm{GL}_{M_{\mathrm{c}}}(\OO')$, and $D$ is the exact Smith normal form of $W$ over $\OO'$.
+\end{proof}
+
+\begin{remark}[Scope of \Cref{thm:qadic-snf} and a counterexample to a global-index extrapolation]
+\label{rem:scope-snf}
+\Cref{thm:qadic-snf} is verified in exact rational arithmetic (localized at $\ZZ_q$) over $\CSLDUCases$ full matrices ($q \in \{2,3,5,7\}$, $i \in \{0,1\}$, confirming $W = UDV$ and $\min v_q(U) = \min v_q(V) = 0$). It applies to fixed arithmetic coset-pair blocks with nodes in $\ZZ$ (shifted by $T \in \OO'$); it does \emph{not} cover arbitrary new nodes in unramified extensions of residue degree $f > 1$, non-arithmetic grids, mixed-prime grids, or three-mode factorizations. As a caution against naive extrapolation to rectangular merged-column blocks, consider $q=3, a=2, i=1, t=3, \zeta=1, T=30, C=3, c_1=0$, giving $X = (0,1,2)$ and $Y = (-30,-29,-28,-24,-23,-22)$. For this $3 \times 6$ rectangle, $W \bmod 3 = \bigl(\begin{smallmatrix}1&0&0&2&0&0\\0&1&0&0&2&0\\0&0&1&0&0&2\end{smallmatrix}\bigr)$, so the first three Smith valuations are $(0,0,0)$. A direct extrapolation of the $i=0$ merged-column formula using the global index $m$ would predict $(0,1,3)$. This example rules out that global-index extrapolation; it does not rule out merging column classes in general or contradict Bulgaru's Proposition~3.2~\cite{Bul26v2,Bul26v3}.
+\end{remark}
+
+We next compare the algebraic coset-pair objective formed by combining \Cref{thm:qadic-snf} with the unilateral prime-grid parameters of Bulgaru~\cite[Thm.~3.1]{Bul26}: $\Cslot(q) = 2(q+1)/(q-1)^2$, $t_q(r) = (r-1)(1-(1-1/r)^{q-1})$, and $A_q(r) = q r^q - (q-1)r$.
+
+\begin{theorem}[Coset-pair algebraic cancellation and binary dominance of $J_{\mathrm{CS}}^{\mathrm{pair}}$]
+\label{thm:binary-dom}
+For every integer $q \ge 2$, the coset-pair ratio obeys the exact algebraic cancellation
+\begin{equation}
+  \frac{q(q-1)\,\Cslot(q)}{\sigma_q^{\mathrm{pair}}}
+  = \frac{q(q-1)\cdot \frac{2(q+1)}{(q-1)^2}}{\frac{2q}{q-1}}
+  = q + 1
+  \label{eq:cancellations}
+\end{equation}
+(\leanid{pair\_\allowbreak cancellation\_\allowbreak identity}). Define the algebraic coset-pair objective
+\[
+  J_{\mathrm{CS}}^{\mathrm{pair}}(q,r) := t_q(r)\,(q+1)\log_2 A_q(r).
+\]
+In Bulgaru's unilateral convention~\cite[Thm.~3.1]{Bul26}, $J_q^{\mathrm{uni}}(r) = t_q(r)\frac{q(q+1)}{(q-1)^2}\log_2 A_q(r)$ satisfies $J_2^{\mathrm{uni}}(r) = 6\,t_2(r)\log_2 A_2(r)$ (so $2 J_2^{\mathrm{uni}}(r) = 12\,t_2(r)\log_2 A_2(r)$), and at $q=2$ we have $J_{\mathrm{CS}}^{\mathrm{pair}}(2,r) = 3\,t_2(r)\log_2 A_2(r) = \frac{1}{4}\cdot(2 J_2^{\mathrm{uni}}(r))$, matching $\KCS = C_0/2$. For \emph{every} integer $q \ge 3$ and every fixed integer $r \ge 3$,
+\begin{equation}
+  \frac{J_{\mathrm{CS}}^{\mathrm{pair}}(q,r)}{J_{\mathrm{CS}}^{\mathrm{pair}}(2,r)} > \frac{10}{3}.
+  \label{eq:strict-dom}
+\end{equation}
+Identifying $J_{\mathrm{CS}}^{\mathrm{pair}}(q,r)$ with an actual $q$-adic contraction cost requires a separate counting argument linking the distinct-target expectation $t_q(r)$ to the $q(q-1)$ ordered coset blocks.
+\end{theorem}
+
+\begin{proof}
+\begin{sloppypar}
+Identity~\eqref{eq:cancellations} is immediate. For $q \ge 3$ and $r \ge 3$:
+(a)~$(1-1/r)^{q-1} \le (1-1/r)^2$, so $t_q(r)/t_2(r) \ge (2r-1)/r \ge 5/3$ (\leanid{crossing\_\allowbreak ratio\_\allowbreak ge\_\allowbreak five\_\allowbreak thirds});
+(b)~$A_q(r)$ is strictly increasing in~$q$ for $r \ge 2$ (\leanid{orbitA\_\allowbreak strict\_\allowbreak mono\_\allowbreak q}), and $A_3(r)^2 - A_2(r)^3 = r^4(r^2+12r-18)+r^3+4r^2 > 0$ for all $r \ge 2$, whence $A_q(r)^2 > A_2(r)^3$ (\leanid{orbitAq\_\allowbreak sq\_\allowbreak gt\_\allowbreak orbitA2\_\allowbreak cube}) and $\log_2 A_q(r) > \frac{3}{2}\log_2 A_2(r)$;
+(c)~multiplying gives
+\[
+  \frac{J_{\mathrm{CS}}^{\mathrm{pair}}(q,r)}{J_{\mathrm{CS}}^{\mathrm{pair}}(2,r)}
+  > \frac{q+1}{3}\cdot \frac{5}{3}\cdot \frac{3}{2}
+  = \frac{5(q+1)}{6} \ge \frac{10}{3}
+\]
+(\leanid{binary\_\allowbreak dominance\_\allowbreak pair\_\allowbreak factor}).
+\end{sloppypar}
+\end{proof}
+
+\begin{remark}[Sampled numerical ratios]
+Across all $\CSPrimesChecked$ primes $q \le 97$,~\eqref{eq:cancellations} is verified in exact rational arithmetic. Across the $\CSSampledPairs$ sampled pairs $(q,r) \in \{3,5,7,11,13,17\} \times \{3,5,9,11,17,64\}$ evaluated to $50$-digit interval precision, the smallest reported ratio $J_{\mathrm{CS}}^{\mathrm{pair}}(q,r)/J_{\mathrm{CS}}^{\mathrm{pair}}(2,r)$ is $\CSMinPairRatio$ at $(3,3)$, while at $(17,3)$ the ratio is approximately $\CSQSeventeenRThree$.
+\end{remark}
+
+\section{Bilateral mode bound, one-step witnesses, and two-pass depth limits}
+\label{sec:onestep}
+
+Bulgaru~\cite[Lemma~4.2, p.~8]{Bul26} (see also~\cite[pp.~10--13]{Bul26v3}) establishes the linear mode-weight lower bound $w_b \ge (1 - \varepsilon_{\mathrm{CS}}(c_0))\cdot 4(b+1)$ for $c_0 \ge 12$ on the physical block range $b < 2^{c_0 - 2}$ (with $c_0 = a - i + 1$, every index of a block of size $2^{a-i-1} = 2^{c_0-2}$ lies in that range). The following lemma gives a direct binary-splitting proof valid for \emph{all} $b \ge 0$ at $c_0 \ge 14$, formalized in pure Lean~4 without covering additional physical block indices.
+
+\begin{lemma}[Universal-$b$ bilateral mode-weight bound]
+\label{lem:mode-bound}
+For every integer $c_0 \ge 14$, let $B_{\mathrm{sp}} = 2^{\lfloor c_0/2\rfloor - 2}$ and $\varepsilon_{\mathrm{CS}}(c_0) = \frac{c_0}{4(B_{\mathrm{sp}} + 1)} \in (0,1)$. Then for \emph{every} integer $b \ge 0$,
+\begin{equation}
+  w_b := c_0 + 4b - 2s_2(b) \ge \bigl(1 - \varepsilon_{\mathrm{CS}}(c_0)\bigr)\cdot 4(b + 1).
+  \label{eq:mode-lower}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $k = \lfloor c_0/2 \rfloor - 2 \ge 5$ and $B = 2^k$. Splitting the binary expansion of $b$ at bit~$k$ yields $s_2(b) \le k + s_2(\lfloor b/B \rfloor) \le k + \lfloor b/B \rfloor$ (\leanid{s2\_\allowbreak split\_\allowbreak pow2}). Hence $2s_2(b) \le (c_0 - 4) + 2\lfloor b/B\rfloor$, and multiplying by $B+1$ gives
+\begin{align*}
+  2s_2(b)(B+1) &\le (c_0 - 4)(B+1) + 2\lfloor b/B\rfloor B + 2\lfloor b/B\rfloor \\
+  &\le (c_0 - 4)(B+1) + 4b \le (c_0 - 4)(B+1) + c_0(b+1),
+\end{align*}
+which rearranges directly to the cleared integer form of~\eqref{eq:mode-lower} (\leanid{bilateral\_\allowbreak mode\_\allowbreak lower\_\allowbreak all}).
+\end{proof}
+
+\paragraph{Bilateral one-step bit-bound model (metric M1).}
+In the one-step optimal-taper framework of~\cite{Rol26,Rol26b} (grid size $L = 2^a$, $a = u + \mathrm{slack}$, active shells $i \in \{0,\dots,u-1\}$, $d_i = 2^{a-i}$, $\delta = 1/500$), define the shell orders
+\begin{align*}
+  q_i &:= \left\lceil \frac{\theta\,\Lambda_{\mathrm{opt}}(u)\,M}{18}\Bigl(3(u - 1 - i) + 8 + 4^{-(u-1-i)}\Bigr) \right\rceil, \\
+  \theta &:= 1 - \frac{M - 1}{2ML}, \qquad
+  \Lambda_{\mathrm{opt}}(u) := \frac{36\cdot 4^{u-1}}{(6u + 4)4^{u-1} - 1},
+\end{align*}
+and the shell precision loss
+\[
+  \mathrm{loss}_i := (2d_i - 1)q_i - \sum_{k=1}^{u-1-i} \frac{d_i}{2^k}\,k\,q_{i+k} - (a - i + 1)
+\]
+(implemented identically in \texttt{assignment\_witness\_cs} of \texttt{verify\_pass13}). With $c_0(i) = a - i + 1$, $p_i = (P_0/M)M + \max(0, \mathrm{loss}_i)$, and $\mathrm{outer} = 2L(M(2L-1)+1)r$, the proposed bilateral bit upper bound is
+\begin{align*}
+  B_{\mathrm{leaf}}(M) &:= \left\lceil \max_{0 \le i < u} \sqrt{ \frac{1}{6\bigl(1 - \varepsilon_{\mathrm{CS}}(c_0(i))\bigr)} \left(\frac{\pi}{\ln 2}\right)^2 \cdot \frac{2(r-1)}{r}(1+\delta)\frac{M}{d_i} \cdot p_i } \right\rceil \\
+  &\quad + \left\lceil \frac{2(1+\delta)M}{r} \right\rceil + \lceil \log_2 \mathrm{outer} \rceil.
+\end{align*}
+Here the unilateral factor $\frac{2}{3}(\pi/\ln 2)^2$ of~\cite{Rol26} is replaced by $\frac{1}{6(1-\varepsilon_{\mathrm{CS}}(c_0(i)))}(\pi/\ln 2)^2$, reflecting the factor-$4$ mode-weight increase from $b+1$ to $(1-\varepsilon_{\mathrm{CS}})\cdot 4(b+1)$ in \Cref{lem:mode-bound} while working over $\OO = \ZZ_2[z]/(z^3+z+1)$ (which preserves $v_2(2) = 1$, and whose two directed cross-blocks of multiplicity $2^i$ correspond to the factor $2(M/d_i) = 2\cdot 2^i M/2^a$~\cite{Bul26}). In \texttt{verify\_pass13}, a certified rational upper bound for $\pi/\ln 2$ (with exact integer bit-length for $\lceil \log_2 \mathrm{outer}\rceil$) is substituted into this expression (while certified rational bounds for $\ln 2$ and $\ln r$ enter the separate packing-exponent step); the final integer test therefore certifies that a rational upper estimate $\widehat{B}_{\mathrm{leaf}}(M) \ge B_{\mathrm{leaf}}(M)$ satisfies $\widehat{B}_{\mathrm{leaf}}(M) < M$. The inference $N_{\mathrm{leaf}}(M) < 2^M$ about leaf visits is conditional on the counting model $\log_2 N_{\mathrm{leaf}}(M) \le B_{\mathrm{leaf}}(M)$.
+
+\begin{table}[t]
+\centering
+\caption{Sufficient one-step witnesses $\widehat{B}_{\mathrm{leaf}}(2^w) < 2^w$ for the bilateral bit-bound model (metric~M1; exact rational final test in \texttt{fractions.Fraction} after floating-point candidate pre-screening; $\Delta_R = 2$, $\delta = 1/500$). Both $P_0/M = 1$ and $P_0/M = 10$ were tested separately and passed at the same integer~$w$ (with distinct $\widehat{B}_{\mathrm{leaf}}/M$ ratios; $a-u \in \{22,24\}$ on the first six rows). On the regular-residual row, $w$ parameterizes $\beta = c^2 \lceil 2^w/c^2\rceil$ ($c = 2r^u$, $2^w \le \beta < 2^w + c^2$, $a-u=20$), and the final test checks $\widehat{B}_{\mathrm{leaf}}(\beta) < \beta$ separately for $P_0/\beta \in \{1,10\}$. Ratios compare values of the exponent~$w$ (not running times) and do not assert minimality.}
+\label{tab:one-step}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l r r r c r r@{}}
+\toprule
+Left-degree regime $\Delta_L$ & OpenAI~\cite{Ope26} & Unilat.~\cite{Rol26,Rol26b} & \textbf{Bilateral CS} & $(r,u,a)$ & $w_{\mathrm{uni}}/w$ & $w_{\mathrm{pub}}/w$ \\
+\midrule
+$\Delta_L \le 3$ (bounded-deg.) & $115\,299$ & $1\,595$ & $\mathbf{\CSDegThreeW}$ & $(\CSDegThreeR, \CSDegThreeU, \CSDegThreeA)$ & $\CSDegThreeGainUni\times$ & $\CSDegThreeGainPub\times$ \\
+$\Delta_L \le M^{1/2}$ & $230\,594$ & $1\,599$ & $\mathbf{\CSHalfW}$ & $(8, 64, 88)$ & $3.63\times$ & $522.9\times$ \\
+$\Delta_L \le \sqrt{M\log_2 M}$ ($1$D Birch) & $230\,612$ & $1\,606$ & $\mathbf{\CSSqrtLogW}$ & $(8, 64, 88)$ & $\CSSqrtLogGainUni\times$ & $\CSSqrtLogGainPub\times$ \\
+$\Delta_L \le M^{2/3}$ (single contr.) & $345\,891$ & $2\,392$ & $\mathbf{\CSTwoThirdsW}$ & $(8, 64, 88)$ & $\CSTwoThirdsGainUni\times$ & $523.3\times$ \\
+$\Delta_L \le M^{3/4}$ & $461\,188$ & $3\,190$ & $\mathbf{\CSThreeQuartersW}$ & $(8, 64, 88)$ & $3.62\times$ & $\CSThreeQuartersGainPub\times$ \\
+$\Delta_L \le M^{9/10}$ & $1\,152\,970$ & $7\,973$ & $\mathbf{\CSNineTenthsW}$ & $(8, 64, 88)$ & $3.62\times$ & $\CSNineTenthsGainPub\times$ \\
+\midrule
+Regular residual ($P_0/\beta \in \{1,10\}$) & --- & $1\,594$ / $1\,597$ & $\mathbf{\CSRegResLowW}$ / $\mathbf{\CSRegResHighW}$ & $(9, 61, 81)$ & $3.75\times$ / $3.76\times$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Evaluated one-step witnesses and two-pass packing depth cap]
+\label{prop:onestep-and-depth}
+\leavevmode
+\begin{enumerate}
+  \item Each row of \Cref{tab:one-step} satisfies $B_{\mathrm{leaf}}(2^w) < 2^w$ (or $B_{\mathrm{leaf}}(\beta) < \beta$ on the residual row) by exact integer/rational verification using certified rational bounds on $\ln 2, \ln 3, \ln 5, \pi$, supplemented by $\CSModeChecks$ finite spot-checks of~\eqref{eq:mode-lower} across the six even values $c_0 \in \{14,16,18,20,22,24\}$ (independent of the universal proof in \Cref{lem:mode-bound}). In particular, for the $1$D Birch/Weyl degree regime $\Delta_L \le \sqrt{M\log_2 M}$ of~\cite{Rol26b}, the sufficient exponent drops to $w = \CSSqrtLogW$ (exponent ratio $\CSSqrtLogGainPub\times$ against the regime-matched baseline $230\,612$, and $\CSSqrtLogGainMax\times$ against the generic $M^{9/10}$ baseline $1\,152\,970$).
+  \item \emph{Two-pass packing depth limit:} Under the two-pass packing hypothesis $r^{2u} \le M = 2^w$ with $r \ge 2$ and $u \ge 0$, the admissible active depth obeys the pointwise bound
+  \[
+    u \le \left\lfloor \frac{\log_2 M}{2\log_2 r} \right\rfloor,
+  \]
+  which is logarithmic in~$M$ for fixed~$r$ and sublogarithmic ($u = o(\log M)$) whenever $r = r(M) \to \infty$. At $r = 8$ this is equivalent to $6u \le w$ (\leanid{bilateral\_\allowbreak packing\_\allowbreak ceiling\_\allowbreak r8}); at $r = 10$ the cleared integer inequality $13u \le 2w$ is necessary (\leanid{bilateral\_\allowbreak packing\_\allowbreak ceiling\_\allowbreak r10}, not sufficient since $10^4 > 2^{13}$). This constraint alone gives no general lower bound on running time outside the stated packing model.
+\end{enumerate}
+\end{proposition}
+
+\section{Node-separated, aspect-balanced NTT circuits for Semaev \texorpdfstring{$S_3$}{S\_3} relations}
+\label{sec:nodesep}
+
+In~\cite{Bul26}, \texttt{GlobalFusedNTTS3BTN} constructs globally bipartite NTT Boolean tensor networks for $4$- and $5$-leaf Semaev $S_3$ relation trees on nonsingular elliptic curves $y^2 = x^3 + b_c \bmod p$ ($b_c \not\equiv 0 \pmod p$), achieving $77\,246$ wires at $(4\text{ leaves}, 256\text{ bits})$. However, fusing all $24$ leaf-ring registers onto $R_{1,L}$ global vertices and all $28$ field-ring registers ($41$ for $m=5$) onto $R_{1,F}$ global vertices with $R_1 \le R_2$ produces large finite maximum degrees:
+\begin{align*}
+  \Delta_{\max}^{\mathrm{fused}} &= 28 \cdot R_{2,F} \cdot q_{\mathrm{bits},F} = 13\,440 \quad \text{at }(4,256), \\
+  \Delta_{\max}^{\mathrm{fused}} &= 98\,280 \quad \text{at }(4,8192), \qquad 143\,910 \quad \text{at }(5,8192).
+\end{align*}
+On the six instances in \Cref{tab:nodesep}, the empirical degree ratio $\delta = \log_2 \Delta_{\max} / \log_2 s$ lies in $[0.793, 0.845]$, above the bounded-degree plateau threshold $\delta = 1/2$ of~\cite[Thm.~7.3]{Bul26}.
+
+\paragraph{Construction of \texttt{NodeSepBalancedNTTS3BTN}.}
+We retain the exact polynomial identities, carry-polynomial encodings, chunked $< p$ comparators, and Proth--Pocklington-certified NTT primes of~\cite{Bul26}, and apply two graph-level transformations:
+\begin{enumerate}
+  \item \emph{Node-local cluster separation:} \begin{sloppypar}In the leaf ring~$L$, the two leaf subtrees $(x_1,x_2)$ and $(x_3,x_4)$ use completely disjoint register sets ($12 + 12 = 24$). Splitting the leaf evaluation vertices into two clusters (\texttt{L1}, \texttt{L2}) adds \textbf{zero wires} while halving the leaf-ring cluster size (\leanid{leaf\_\allowbreak clusters\_\allowbreak disjoint\_\allowbreak zero\_\allowbreak overhead}). In the field ring~$F$, splitting the global evaluation vertices into one cluster per Semaev node---three clusters of $10$ registers for $m=4$ (\texttt{F\_L1}, \texttt{F\_L2}, \texttt{F\_top4}) and four clusters of $10,10,10,14$ registers for $m=5$ (\texttt{F\_L1}, \texttt{F\_L2}, \texttt{F\_anc5}, \texttt{F\_top5})---duplicates only the $m-2$ internal bridge registers ($u,v$ for $m=4$; $u,v,w$ for $m=5$). This adds $2 N_F q_{\mathrm{bits},F}$ ($m=4$) or $3 N_F q_{\mathrm{bits},F}$ ($m=5$) wires ($+3.7\%$ to $+4.4\%$ total wires) while reducing cluster size from $28 \to 10$ and $41 \to 14$ (\leanid{field\_\allowbreak clusters\_\allowbreak bridge\_\allowbreak overhead\_\allowbreak m4}, \leanid{field\_\allowbreak clusters\_\allowbreak bridge\_\allowbreak overhead\_\allowbreak m5}). Because every register (including bridge registers $u,v,w$) is instantiated by a single shared Side-$0$ bit array \texttt{reg\_bits[name]} wired into a single cached Stage-1 transform family \texttt{f1\_cache[(tag, name)]}, every cluster evaluates the same physical Stage-1 outputs.\end{sloppypar}
+  \item \emph{Aspect-ratio balancing ($R_1 \ge R_2$):} \begin{sloppypar}For any divisor factorization $R_1 R_2 = N$, total bus wires $R_1 R_2 q_{\mathrm{bits}} = N q_{\mathrm{bits}}$ are invariant (\leanid{aspect\_\allowbreak balance\_\allowbreak preserves\_\allowbreak wires}). Searching divisors $R_2 \mid N$ to minimize $\max(c_{\max} R_2 q_{\mathrm{bits}}, \max_{\mathrm{nm}}(\lceil W_{\mathrm{nm}}/R_2\rceil + \mathrm{fo}_{\mathrm{nm}} R_1 q_{\mathrm{bits}}))$ selects $R_1 \ge R_2$ (subject to the AM--GM lower bound $\max(c_{\max} R_2, R_1)^2 \ge c_{\max} N$, \leanid{aspect\_\allowbreak balance\_\allowbreak am\_\allowbreak gm\_\allowbreak lower}) at zero extra wire cost. On three instances ($(4,8192)$, $(5,1024)$, $(5,8192)$) we also test a smaller limb width ($c_F = 117$, $c_L = 48$, $c_L = 127$).\end{sloppypar}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Six-instance comparison of \texttt{GlobalFusedNTTS3BTN}~\cite{Bul26} vs.\ \texttt{NodeSepBalancedNTTS3BTN}. On $(4,8192)$, $(5,1024)$, and $(5,8192)$, the second configuration combines node separation, aspect balancing, and a smaller limb width ($c_F = 117$, $c_L = 48$, $c_L = 127$, respectively), so the observed difference reflects all simultaneous changes together. Schedule inequalities (B1/B2/B3 of~\cite[Thm.~7.3]{Bul26}) were evaluated using interval arithmetic at $50$ decimal digits of working precision on upward-rounded $(\delta,\nu_0)$ values ($10^{-4}$ grid); $C_{\mathrm{hi}}$ is displayed rounded up to two decimals, while the rounded upper score $E = \lceil C_{\mathrm{iv}}\,s/\sqrt{\log_2 s}\rceil$ is computed directly from the $50$-digit interval $C_{\mathrm{iv}}$ prior to display rounding (metric~M2). The table establishes neither a finite running-time bound nor a uniform asymptotic advantage as $b \to \infty$.}
+\label{tab:nodesep}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+& \multicolumn{3}{c}{Bulgaru~\cite{Bul26} \texttt{GlobalFused}} & \multicolumn{4}{c}{\textbf{New \texttt{NodeSepBalanced}}} & \multicolumn{2}{c}{\textbf{Instance ratios}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-8} \cmidrule(lr){9-10}
+$(m, b)$ & Wires $s$ & $\Delta_{\max}$ & $C_{\mathrm{hi}}$ / $E$ & Wires $s$ & $\Delta_{\max}$ & $(R_1,R_2)_F$ & $C_{\mathrm{hi}}$ / $E$ & $\Delta_{\max}$ & $E$ score \\
+\midrule
+$(4, 256)$ & $77\,246$ & $13\,440$ & $\CSBulFourTwoC$ / $\CSBulFourTwoE$ & $\CSNSFourTwoWires$ & $\mathbf{\CSNSFourTwoDeg}$ & $(6,2)$ & $\mathbf{\CSNSFourTwoC}$ / $\mathbf{\CSNSFourTwoE}$ & $\mathbf{\CSNSFourTwoDegRed\times}$ & $\mathbf{-\CSNSFourTwoERed\%}$ \\
+$(4, 1024)$ & $264\,549$ & $27\,776$ & $32.64$ / $2\,033\,925$ & $274\,469$ & $\mathbf{4\,960}$ & $(10,4)$ & $\mathbf{25.32}$ / $\mathbf{1\,634\,648}$ & $\mathbf{5.60\times}$ & $\mathbf{-19.6\%}$ \\
+$(4, 4096)$ & $971\,233$ & $56\,196$ & $30.50$ / $6\,640\,634$ & $1\,007\,359$ & $\mathbf{13\,434}$ & $(27,3)$ & $\mathbf{25.06}$ / $\mathbf{5\,652\,555}$ & $\mathbf{4.18\times}$ & $\mathbf{-14.9\%}$ \\
+$(4, 8192)$ & $1\,894\,095$ & $98\,280$ & $30.65$ / $12\,712\,544$ & $1\,997\,565$ & $\mathbf{15\,000}$ & $(24,6)$ & $\mathbf{24.68}$ / $\mathbf{10\,775\,291}$ & $\mathbf{6.55\times}$ & $\mathbf{-15.2\%}$ \\
+$(5, 1024)$ & $339\,111$ & $40\,672$ & $33.98$ / $2\,688\,018$ & $353\,991$ & $\mathbf{5\,489}$ & $(20,2)$ & $\mathbf{24.73}$ / $\mathbf{2\,038\,486}$ & $\mathbf{7.41\times}$ & $\mathbf{-24.2\%}$ \\
+$(5, 8192)$ & $2\,395\,915$ & $143\,910$ & $31.69$ / $16\,492\,711$ & $2\,501\,215$ & $\mathbf{\CSNSFiveEightDeg}$ & $(25,4)$ & $\mathbf{25.02}$ / $\mathbf{13\,573\,273}$ & $\mathbf{\CSNSFiveEightDegRed\times}$ & $\mathbf{-17.7\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Tested instances and combinatorial degree reduction]
+\label{prop:nodesep}
+\begin{sloppypar}
+On the six listed instances in \Cref{tab:nodesep} (nonsingular curves $y^2 = x^3 + b_c \bmod p$, $b_c \not\equiv 0 \pmod p$), \texttt{NodeSepBalancedNTTS3BTN} has globally bipartite wiring with Proth--Pocklington-verified NTT primes, lower combinatorial maximum degree $\Delta_{\max}$ ($4.18\times$--$7.41\times$), and a lower rounded value of the asymptotic model score~$E$ ($-14.9\%$ to $-\CSNSFourTwoERed\%$). In executable Python tests, the evaluator \texttt{evaluate\_\allowbreak all\_\allowbreak vertex\_\allowbreak tensors} accepted $\CSPosPassed$ of $\CSPosPlanned$ planned positive relation witnesses ($m \in \{4,5\}$ on a $32$-bit curve and on $256$-bit \texttt{secp256k1}) and rejected $\CSAdvRejected$ of $\CSAdvPlanned$ planned adversarial tamperings. These tests validate the implemented fixtures and do not constitute a formal proof of general circuit soundness, a finite running-time bound, or a uniform asymptotic advantage.
+\end{sloppypar}
+\end{proposition}
+
+\begin{remark}[Simple-graph bit-splitting bus overhead]
+Inserting individual bit-buffer vertices on both NTT stages produces a simple graph ($\mu_{\max} = 1$, $\nu_0 = 0$), but raises the bus wire cost per register from $N q_{\mathrm{bits}}$ to $(3 + \mathrm{fo}) N q_{\mathrm{bits}} > 3 N q_{\mathrm{bits}}$ (\leanid{simple\_\allowbreak graph\_\allowbreak bus\_\allowbreak overhead\_\allowbreak gt\_\allowbreak 3x}), a $> 3\times$ overhead on the NTT buses alone (distinct from total circuit wire counts).
+\end{remark}
+
+\section{Model-matched deterministic DLP envelopes and numerical diagnostics}
+\label{sec:dlp}
+
+\subsection{Model-matched deterministic DLP leading-envelope evaluation}
+
+Keeping strictly to the deterministic DLP leading-envelope proxy of~\cite{Rol26} (metric~M2, relaxed $r=9$ grid combining~\cite{LZR26,Rol26,Sar26} with the same circuit-size coefficients $C_{\mathrm{EC}} = 25\,000$ and $C_{\mathrm{mult}} = 2\,200$), replacing the unilateral constant $C_0$ by the bilateral constant $\KCS = C_0/2$ reduces the active depth parameter $u_0$ by a factor of~$4$ ($3\,864 \to \CSDLPuZero$, cf.\ the homogeneous scaling implication \leanid{halving\_\allowbreak K\_\allowbreak quarters\_\allowbreak u0}) and yields a same-family double-logarithm ratio of $\CSDLPRatioPaperOne\times$ in the elliptic family ($24\,577.06 \to \CSDLPCecLogLog$) and $\CSDLPRatioMult\times$ in the multiplicative family ($24\,570.05 \to \CSDLPMultLogLog$).
+
+\begin{table}[t]
+\centering
+\caption{Model-matched deterministic DLP leading-envelope projections $\log_2\log_2 b$ (metric~M2, $70$-digit \texttt{Decimal} relaxed-grid proxy of~\cite{Rol26}; excludes the finite residual work ledger of metric~M3). The rightmost column reports same-family quotients of $\log_2\log_2 b$ (not running-time speedups), with a dash where no homogeneous bilateral counterpart is defined.}
+\label{tab:dlp}
+\footnotesize
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Deterministic DLP model-matched stack & Active depth $u_0$ & $\log_2\log_2 b$ & Same-family ratio \\
+\midrule
+Raw LZR~\cite{LZR26} (audit by Saroha~\cite{Sar26}) & --- & $524\,279.00$ & --- \\
+Unilateral $C_0$, elliptic ($C_{\mathrm{EC}} = 25\,000$)~\cite{Rol26} & $3\,864$ & $24\,577.06$ & $\CSDLPRatioPaperOne\times$ \\
+Unilateral $C_0$, multiplicative ($C_{\mathrm{mult}} = 2\,200$)~\cite{Rol26} & $3\,864$ & $24\,570.05$ & $\CSDLPRatioMult\times$ \\
+\textbf{Bilateral $\KCS$, elliptic ($C_{\mathrm{EC}} = 25\,000$)} & $\mathbf{\CSDLPuZero}$ & $\mathbf{\CSDLPCecLogLog}$ & $1.000\times$ \\
+\textbf{Bilateral $\KCS$, multiplicative ($C_{\mathrm{mult}} = 2\,200$)} & $\mathbf{\CSDLPuZero}$ & $\mathbf{\CSDLPMultLogLog}$ & $1.000\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sensitivity of the proxy to a hypothetical coefficient]
+Because $\log_2\log_2 b$ in the proxy of~\cite{Rol26} is dominated by $2 u_0 \log_2 r$, even substituting a hypothetical circuit density $C_{\mathrm{hyp}} = 78.25$ (matching the wire density of our $4$-leaf Semaev circuit, for which \emph{no} compatible deterministic LZR table/filter reduction is proved) changes $\log_2\log_2 b$ by only $\CSDLPSensDelta$ (from $\CSDLPCecLogLog$ to $6\,180.44$). Under complete binary-operation accounting (metric~M3), beating Pollard~$\rho$ requires $(A+Ct)^2 < 2^b \iff A+Ct \le \lfloor\sqrt{2^b - 1}\rfloor$ (\leanid{binary\_\allowbreak work\_\allowbreak budget\_\allowbreak iff}), which remains open at finite~$b$.
+\end{remark}
+
+\subsection{Numerical diagnostics for grouped \texorpdfstring{$3$}{3}-SAT and \texorpdfstring{$256$}{256}-bit scores}
+
+\begin{remark}[Greedy $r=11$ diagnostic vs.\ Bulgaru's $3$-SAT thresholds and v3 fixed point]
+For the greedy fixed-$r=11$ rule under Bulgaru's bilateral recurrence, the computed numerical value of $C$ is approximately $\CSGreedyC$ (compare the continuous unconstrained fixed point in $(20.181886050548, 20.181886050549]$ and conditional threshold $27\,048$ reported in Bulgaru~v3~\cite{Bul26v3}, vs.\ $28\,000$ in v1~\cite{Bul26}). Substituting the unrounded numerical value into $(C\cdot 8.04 / 0.99)^2$ gives approximately $\CSGreedyL$ (whereas substituting the rounded decimal $20.1819$ gives $26\,863.70$; both are strictly below $26\,864$). This calculation is a numerical benchmark for that greedy rule and does \emph{not} establish a lower bound over all admissible variable-$r_d$ schedules.
+\end{remark}
+
+\begin{remark}[$256$-bit \texttt{secp256k1} score-to-target ratio]
+On the $(4,256)$ \texttt{secp256k1} instance of \Cref{tab:nodesep}, the rounded asymptotic model score $E = \CSNSFourTwoE$ exceeds $128$ by a numerical ratio of $\CSSecpRatio\times$ (vs.\ $5\,268.65\times$ for $\CSBulFourTwoE$). This ratio compares an upper asymptotic model score to the $128$-bit Pollard-$\rho$ exponent and is not a lower bound on all possible attacks.
+\end{remark}
+
+\section{Pure Lean 4.36.0 verification and reproducible artifacts}
+\label{sec:lean}
+
+\begin{sloppypar}
+Lean~4.36.0 (\texttt{lean\_cs/}, zero Mathlib, zero \texttt{sorry}, zero custom axioms; verified by \texttt{lake build}, \texttt{lake env lean Main.lean}, and \texttt{lake env leanchecker BilateralCS} with exit code~$0$) checks $40$ named arithmetic declarations ($36$ universal declarations on $\mathbb{N}$ and $4$ consolidated numerical regression checks), including base-$q$ digit-sum identities on the recursive function \texttt{vqFact} (which represents $v_q(b!)$ when $q$ is prime), the cleared form of \Cref{lem:mode-bound}, conditional packing inequalities, wire/AM--GM identities, and integer budget equivalences. Lean checks the stated arithmetic implications and four regression declarations. The paper gives the matrix argument. The Python artifact \texttt{scripts/\allowbreak verify\_\allowbreak pass13\_\allowbreak bilateral\_\allowbreak cauchy\_\allowbreak schur.py} reports finite checks and model evaluations, regenerating \texttt{data/\allowbreak bilateral\_\allowbreak cauchy\_\allowbreak schur\_\allowbreak witnesses.json} and \texttt{paper/\allowbreak bilateral\_\allowbreak cauchy\_\allowbreak schur\_\allowbreak numbers.tex}. The leaf-counting implication is assumed, and the circuit tests do not establish general soundness.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\caption{Exact inventory of the $40$ kernel-checked pure Lean~4.36.0 declarations in \texttt{lean\_cs/BilateralCS/} (zero Mathlib, zero \texttt{sorry}, zero custom axioms), strictly separating universal $\mathbb{N}$-arithmetic declarations from closed \texttt{by decide} numerical regression checks.}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}l c c >{\raggedright\arraybackslash}p{7.7cm}@{}}
+\toprule
+Module & Univ. & Regr. & Actual certified scope (pure $\mathbb{N}$ arithmetic) \\
+\midrule
+\texttt{QAdicSmithOptimality.lean} & $17$ & $0$ & Cross-multiplied scale invariance; recursive \texttt{vqFact}/\texttt{sq} identities (\texttt{legendre\_base\_q\_cleared}, \texttt{sq\_add\_le}, \texttt{kummer\_vq\_binom\_nonneg}, interpreting \texttt{vqFact} as $v_q(b!)$ for prime~$q$); coset-pair cancellation; $A_q(r)^2 > A_2(r)^3$; crossing bound $\ge 5/3$; non-strict integer factor bound $\ge 10/3$. \\
+\texttt{BilateralOneStep.lean} & $9$ & $1$ & Binary digit-sum splitting \texttt{s2\_split\_pow2}; cleared universal-$b$ \Cref{lem:mode-bound} (\texttt{bilateral\_mode\_lower\_all}); exact $r=8$ and necessary $r=10$ packing inequalities; arithmetic ratio implication; $1$ regression check of Table~1 exponent ratios. \\
+\texttt{NodeSepSemaevCircuit.lean} & $5$ & $2$ & Wire-sum identities ($12+12=24$, $10+10+10=28+2$, $10+10+10+14=41+3$); factorization wire invariance; AM--GM bound $cN \le \max(cR_2,R_1)^2$; $2$ regression checks of Table~2 degree/score ratios. \\
+\texttt{UnifiedDLPAndBarriers.lean} & $5$ & $1$ & Homogeneous quadratic scaling under $K_1 = 2 K_{\mathrm{half}}$; integer square-root budget equivalence \texttt{binary\_work\_budget\_iff} and monotonicity; $q \ge 2^{128} \Rightarrow q^2 \ge 2^{256}$; simple-graph $>3\times$ bus-count inequality; $1$ regression check of selected integer comparisons (rounding brackets on the two displayed Table~3 same-family pairs, $966\cdot 4 = 3864$, and two $256$-bit score/$128$ bounds; does not certify unrounded \texttt{Decimal} values). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references_cs}
+
+\end{document}

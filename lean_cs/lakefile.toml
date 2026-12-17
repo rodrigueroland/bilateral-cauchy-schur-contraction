@@ -1,0 +1,10 @@
+name = "bilateral_cs"
+version = "0.1.0"
+defaultTargets = ["BilateralCS", "verify_axioms"]
+
+[[lean_lib]]
+name = "BilateralCS"
+
+[[lean_exe]]
+name = "verify_axioms"
+root = "Main"
